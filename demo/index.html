@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Business email validation demo</title>
+    <style>
+      :root { color-scheme: light; font-family: Inter, system-ui, sans-serif; }
+      body { background: #f2f6f3; color: #173126; margin: 0; min-height: 100vh; display: grid; place-items: center; }
+      main { width: min(520px, calc(100% - 40px)); background: #fff; border: 1px solid #dce8df; border-radius: 18px; padding: 36px; box-shadow: 0 20px 70px #17312614; }
+      h1 { font-family: Georgia, serif; font-weight: 500; margin: 0 0 10px; }
+      p { color: #617168; line-height: 1.6; }
+      label { display: block; margin: 26px 0 8px; font-size: 14px; font-weight: 700; }
+      .row { display: flex; gap: 10px; }
+      input { min-width: 0; flex: 1; border: 1px solid #bdcdc3; border-radius: 9px; padding: 12px; font: inherit; }
+      button { border: 0; border-radius: 9px; padding: 12px 18px; background: #155b42; color: #fff; font-weight: 700; cursor: pointer; }
+      [data-state="error"] { color: #ae432e; } [data-state="success"] { color: #155b42; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Request the field guide</h1>
+      <p>This local demo validates business email policy without making a network request.</p>
+      <form id="demo-form">
+        <label for="email">Work email</label>
+        <div class="row"><input id="email" name="EMAIL" type="email" required><button>Validate</button></div>
+        <p data-status role="status" aria-live="polite"></p>
+      </form>
+    </main>
+    <script type="module">
+      import { validateBusinessEmail } from "../src/index.js";
+      const form = document.querySelector("#demo-form");
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const result = validateBusinessEmail(new FormData(form).get("EMAIL"));
+        const status = form.querySelector("[data-status]");
+        status.dataset.state = result.valid ? "success" : "error";
+        status.textContent = result.message;
+      });
+    </script>
+  </body>
+</html>
