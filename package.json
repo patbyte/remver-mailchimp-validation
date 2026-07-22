@@ -1,0 +1,26 @@
+{
+  "name": "mailchimp-business-email-validator",
+  "version": "1.0.0",
+  "description": "A dependency-free business email policy and accessible Mailchimp form adapter.",
+  "type": "module",
+  "exports": "./src/index.js",
+  "files": [
+    "src"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "test": "node --test",
+    "check": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "mailchimp",
+    "email-validation",
+    "business-email",
+    "form-validation",
+    "jsonp"
+  ],
+  "license": "MIT"
+}
